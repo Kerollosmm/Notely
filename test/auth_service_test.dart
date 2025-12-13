@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:notely/services/Auth/Auth_servies.dart';
+import 'package:notely/services/Auth/auth_service.dart';
 import 'package:notely/services/Auth/auth_provider.dart';
 import 'package:notely/services/Auth/auth_user.dart';
 
