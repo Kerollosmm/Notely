@@ -8,20 +8,26 @@ class Button extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 50,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Color(0xFF007BFF),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Center(
-        child: Text(text , style: TextStyle(
-          fontSize: 20, 
-          fontWeight: FontWeight.bold,
-          color: Colors.white
-        ),),
+    return GestureDetector(
+      onTap: ontap,
+      child: Container(
+        width: double.infinity,
+        height: 50,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0xFF007BFF),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.white
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,5 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:notely/services/Auth/Auth_servies.dart';
 import 'package:notely/widgets/button.dart';
 import 'package:notely/widgets/custom_field.dart';
 
@@ -11,38 +11,34 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  TextEditingController _Email = TextEditingController();
-  TextEditingController _PassWord = TextEditingController();
+  late final TextEditingController _email;
+  late final TextEditingController _password;
   bool isSecure = true;
 
   @override
   void initState() {
-    _Email = TextEditingController();
-    _PassWord = TextEditingController();
-    isSecure = true;
-
+    _email = TextEditingController();
+    _password = TextEditingController();
     super.initState();
   }
 
   @override
   void dispose() {
-    _Email.dispose();
-    _PassWord.dispose();
+    _email.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  // NEW CODE
   void toggleIsSecure() {
-    // Renamed for clarity
     setState(() {
-      isSecure = !isSecure; // Toggles the boolean value
+      isSecure = !isSecure;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFFFFFFFF),
       body: SafeArea(
         child: Column(
           children: [
@@ -64,34 +60,33 @@ class _LoginViewState extends State<LoginView> {
             ),
             const SizedBox(height: 20),
             Padding(
-              padding: EdgeInsetsGeometry.all(23),
+              padding: const EdgeInsets.all(23),
               child: Column(
                 children: [
                   CustomField(
-                    controller: _Email,
+                    controller: _email,
                     labelText: 'Email',
                     onTap: null,
                     isSecure: false,
                   ),
                   const SizedBox(height: 20),
-                  // In your LoginView build method
                   CustomField(
-                    controller: _PassWord,
+                    controller: _password,
                     labelText: 'Password',
                     isSecure: isSecure,
-                    onTap: toggleIsSecure, // Use the corrected function
+                    onTap: toggleIsSecure,
                   ),
                   const SizedBox(height: 20),
                   Button(
                     text: 'LogIn',
                     ontap: () async {
-                      final email = _Email.text;
-                      final password = _PassWord.text;
-                      await FirebaseAuth.instance
-                          .createUserWithEmailAndPassword(
-                            email: email,
-                            password: password,
-                          );
+                      final email = _email.text;
+                      final password = _password.text;
+                      // Using AuthService to log in
+                      await AuthService.firebase().logIn(
+                        email: email,
+                        password: password,
+                      );
                     },
                   ),
                 ],
