@@ -26,6 +26,7 @@ class CustomField extends StatelessWidget {
         filled: true,
         suffixIcon: onTap != null
             ? IconButton(
+                tooltip: isSecure ? 'Show password' : 'Hide password',
                 icon: Icon(
                   isSecure ? Icons.visibility : Icons.visibility_off,
                 ),

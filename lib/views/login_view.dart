@@ -14,12 +14,14 @@ class _LoginViewState extends State<LoginView> {
   TextEditingController _Email = TextEditingController();
   TextEditingController _PassWord = TextEditingController();
   bool isSecure = true;
+  bool _isLoading = false;
 
   @override
   void initState() {
     _Email = TextEditingController();
     _PassWord = TextEditingController();
     isSecure = true;
+    _isLoading = false;
 
     super.initState();
   }
@@ -84,14 +86,33 @@ class _LoginViewState extends State<LoginView> {
                   const SizedBox(height: 20),
                   Button(
                     text: 'LogIn',
+                    isLoading: _isLoading,
                     ontap: () async {
+                      setState(() {
+                        _isLoading = true;
+                      });
                       final email = _Email.text;
                       final password = _PassWord.text;
-                      await FirebaseAuth.instance
-                          .createUserWithEmailAndPassword(
-                            email: email,
-                            password: password,
+                      try {
+                        await FirebaseAuth.instance
+                            .createUserWithEmailAndPassword(
+                          email: email,
+                          password: password,
+                        );
+                      } catch (e) {
+                        // Ideally show error dialog here
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Login failed: $e')),
                           );
+                        }
+                      } finally {
+                        if (mounted) {
+                          setState(() {
+                            _isLoading = false;
+                          });
+                        }
+                      }
                     },
                   ),
                 ],
